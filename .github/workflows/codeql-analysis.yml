@@ -34,20 +34,20 @@
            uses: actions/checkout@v4
    
          - name: 初始化 CodeQL
-           uses: github/codeql-action/init@v3
+           uses: github/codeql-action/init@v4
            with:
              languages: ${{ matrix.language }}
              # 可選：使用額外的查詢套件加強掃描範圍
              queries: security-and-quality
    
          - name: 自動建置 (Autobuild)
-           uses: github/codeql-action/autobuild@v3
+           uses: github/codeql-action/autobuild@v4
            # Python 專案通常不需要手動建置步驟
            # 若需要自訂建置，可替換為手動步驟：
            # - run: pip install -r requirements.txt
    
          - name: 執行 CodeQL 分析
-           uses: github/codeql-action/analyze@v3
+           uses: github/codeql-action/analyze@v4
            with:
              category: "/language:${{ matrix.language }}"
              # 分析結果會自動上傳至 GitHub Security → Code Scanning
